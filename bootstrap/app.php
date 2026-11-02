@@ -1,7 +1,9 @@
 <?php
 
-use App\Http\Middleware\FrameGuard;
-use App\Http\Middleware\RateLimit;
+use App\Http\Middleware\OnlyLocalAdmin;
+use App\Http\Middleware\UserIsAdmin;
+use App\Http\Middleware\UserIsRevisor;
+use App\Http\Middleware\UserIsWriter;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,12 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // $middleware->append(RateLimit::class);
+        $middleware->web(append: ['throttle:global']);
+
         $middleware->alias([
-            'admin' => App\Http\Middleware\UserIsAdmin::class,
-            'revisor' => App\Http\Middleware\UserIsRevisor::class,
-            'writer' => App\Http\Middleware\UserIsWriter::class,
-            'admin.local'=> App\Http\Middleware\OnlyLocalAdmin::class
+            'admin' => UserIsAdmin::class,
+            'revisor' => UserIsRevisor::class,
+            'writer' => UserIsWriter::class,
+            'admin.local' => OnlyLocalAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

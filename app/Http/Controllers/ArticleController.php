@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tag;
-use App\Models\User;
 use App\Models\Article;
 use App\Models\Category;
-use Illuminate\Support\Str;
+use App\Models\Tag;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller implements HasMiddleware
 {
@@ -22,12 +21,14 @@ class ArticleController extends Controller implements HasMiddleware
             new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser', 'articleSearch']),
         ];
     }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+
         return view('articles.index', compact('articles'));
     }
 
@@ -50,7 +51,7 @@ class ArticleController extends Controller implements HasMiddleware
             'body' => 'required|min:10',
             'image' => 'required|image',
             'category' => 'required',
-            'tags' => 'required'
+            'tags' => 'required',
         ]);
 
         $article = Article::create([
@@ -62,16 +63,16 @@ class ArticleController extends Controller implements HasMiddleware
             'user_id' => Auth::user()->id,
             'slug' => Str::slug($request->title),
         ]);
-        
+
         $tags = explode(',', $request->tags);
 
-        foreach($tags as $i => $tag){
+        foreach ($tags as $i => $tag) {
             $tags[$i] = trim($tag);
         }
 
-        foreach($tags as $tag){
+        foreach ($tags as $tag) {
             $newTag = Tag::updateOrCreate([
-                'name' => strtolower($tag)
+                'name' => strtolower($tag),
             ]);
             $article->tags()->attach($newTag);
         }
@@ -92,9 +93,10 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function edit(Article $article)
     {
-        if(Auth::user()->id != $article->user_id){
+        if (Auth::user()->id != $article->user_id) {
             return redirect()->route('homepage')->with('alert', 'Accesso non consentito');
         }
+
         return view('articles.edit', compact('article'));
     }
 
@@ -104,12 +106,12 @@ class ArticleController extends Controller implements HasMiddleware
     public function update(Request $request, Article $article)
     {
         $request->validate([
-            'title' => 'required|min:5|unique:articles,title,' . $article->id,
+            'title' => 'required|min:5|unique:articles,title,'.$article->id,
             'subtitle' => 'required|min:5',
             'body' => 'required|min:10',
             'image' => 'image',
             'category' => 'required',
-            'tags' => 'required'
+            'tags' => 'required',
         ]);
 
         $article->update([
@@ -120,24 +122,24 @@ class ArticleController extends Controller implements HasMiddleware
             'slug' => Str::slug($request->title),
         ]);
 
-        if($request->image){
+        if ($request->image) {
             Storage::delete($article->image);
             $article->update([
-                'image' => $request->file('image')->store('public/images')
+                'image' => $request->file('image')->store('public/images'),
             ]);
         }
-        
+
         $tags = explode(',', $request->tags);
 
-        foreach($tags as $i => $tag){
+        foreach ($tags as $i => $tag) {
             $tags[$i] = trim($tag);
         }
 
         $newTags = [];
 
-        foreach($tags as $tag){
+        foreach ($tags as $tag) {
             $newTag = Tag::updateOrCreate([
-                'name' => strtolower($tag)
+                'name' => strtolower($tag),
             ]);
             $newTags[] = $newTag->id;
         }
@@ -155,23 +157,33 @@ class ArticleController extends Controller implements HasMiddleware
             $article->tags()->detach($tag);
         }
         $article->delete();
-        
+
         return redirect()->back()->with('message', 'Articolo cancellato con successo');
     }
 
-    public function byCategory(Category $category){
+    public function byCategory(Category $category)
+    {
         $articles = $category->articles()->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+
         return view('articles.by-category', compact('category', 'articles'));
     }
-    
-    public function byUser(User $user){
+
+    public function byUser(User $user)
+    {
         $articles = $user->articles()->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+
         return view('articles.by-user', compact('user', 'articles'));
     }
 
-    public function articleSearch(Request $request){
-        $query = $request->input('query');
+    public function articleSearch(Request $request)
+    {
+        $validated = $request->validate([
+            'query' => ['required', 'string', 'min:1', 'max:100'],
+        ]);
+
+        $query = $validated['query'];
         $articles = Article::search($query)->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+
         return view('articles.search-index', compact('articles', 'query'));
     }
 }

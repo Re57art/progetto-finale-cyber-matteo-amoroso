@@ -1,8 +1,15 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\FortifyServiceProvider;
+use App\Providers\RateLimitServiceProvider;
+use Laravel\Scout\ScoutServiceProvider;
+use TeamTNT\Scout\TNTSearchScoutServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\FortifyServiceProvider::class,
-    Laravel\Scout\ScoutServiceProvider::class,
-    TeamTNT\Scout\TNTSearchScoutServiceProvider::class,
+    AppServiceProvider::class,
+    FortifyServiceProvider::class,
+    ScoutServiceProvider::class,
+    TNTSearchScoutServiceProvider::class,
+    RateLimitServiceProvider::class,
 ];
