@@ -38,8 +38,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="message" class="form-label">Why would we accept you? Tell us!</label>
-                        <textarea name="message" id="message" cols="30" rows="7" class="visually-hidden" aria-hidden="true" tabindex="-1">{{old('message')}}</textarea>
-                        <div id="message-editor" data-quill-editor data-input="#message"></div>
+                        <textarea name="message" id="message" cols="30" rows="7" class="form-control">{{old('message')}}</textarea>
                         @error('message')
                         <span class="text-danger">{{$message}}</span>
                         @enderror

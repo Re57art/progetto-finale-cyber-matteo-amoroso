@@ -48,8 +48,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="body" class="form-label">Text</label>
-                        <textarea name="body" class="visually-hidden" id="body" aria-hidden="true" tabindex="-1">{{old('body')}}</textarea>
-                        <div id="body-editor" data-quill-editor data-input="#body"></div>
+                        <textarea name="body" class="form-control" id="body" cols="30" rows="7">{{old('body')}}</textarea>
                         @error('body')
                             <span class="text-danger">{{$message}}</span>
                         @enderror
