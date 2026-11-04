@@ -19,3 +19,4 @@ yarn-error.log
 /.vscode
 /storage/*.index
 /XXX-AttackTools/brute force/rockyou.txt
+/scripts/

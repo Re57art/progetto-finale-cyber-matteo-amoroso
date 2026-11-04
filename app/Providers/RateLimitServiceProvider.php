@@ -27,29 +27,29 @@ class RateLimitServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('article-create', fn (Request $request) => Limit::perHour(5)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
 
         RateLimiter::for('article-update', fn (Request $request) => Limit::perHour(10)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('article-delete', fn (Request $request) => Limit::perHour(10)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('career-submit', fn (Request $request) => Limit::perHour(3)
             ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('review-actions', fn (Request $request) => Limit::perMinute(30)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('admin-actions', fn (Request $request) => Limit::perMinute(10)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('admin-dashboard', fn (Request $request) => Limit::perMinute(10)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('writer-dashboard', fn (Request $request) => Limit::perMinute(30)
-            ->by($request->user()->id)
+            ->by($request->user()?->id ?: $request->ip())
         );
         RateLimiter::for('article-browse', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip())
