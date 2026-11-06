@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -77,6 +78,8 @@ class ArticleController extends Controller implements HasMiddleware
             $article->tags()->attach($newTag);
         }
 
+        AuditLog::record('article.created', ['article_id' => $article->id, 'title' => $article->title]);
+
         return redirect(route('homepage'))->with('message', 'Articolo creato con successo');
     }
 
@@ -145,6 +148,8 @@ class ArticleController extends Controller implements HasMiddleware
         }
         $article->tags()->sync($newTags);
 
+        AuditLog::record('article.updated', ['article_id' => $article->id, 'title' => $article->title]);
+
         return redirect(route('writer.dashboard'))->with('message', 'Articolo modificato con successo');
     }
 
@@ -153,10 +158,14 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function destroy(Article $article)
     {
+        $articleId = $article->id;
+        $title = $article->title;
         foreach ($article->tags as $tag) {
             $article->tags()->detach($tag);
         }
         $article->delete();
+
+        AuditLog::record('article.deleted', ['article_id' => $articleId, 'title' => $title]);
 
         return redirect()->back()->with('message', 'Articolo cancellato con successo');
     }

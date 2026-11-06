@@ -1,0 +1,5 @@
+src/lib/xdebug_strndup.lo: \
+  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json \
+  /Users/matris/Documents/Hackademy/final-project-cyber-blog-main/xdebug-3.5.3/src/lib/xdebug_strndup.c \
+  /Users/matris/Documents/Hackademy/final-project-cyber-blog-main/xdebug-3.5.3/src/lib/mm.h \
+  /Users/matris/Documents/Hackademy/final-project-cyber-blog-main/xdebug-3.5.3/src/lib/xdebug_strndup.h
