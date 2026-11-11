@@ -21,6 +21,10 @@ class LatestNews extends Component
 
     public function fetchNews()
     {
+        $this->validate([
+            'selectedApi' => ['required', 'string', 'in:it,gb,us'],
+        ]);
+
         $key = 'latest-news:'.(request()->user()?->id ?: request()->ip());
 
         if (RateLimiter::tooManyAttempts($key, 10)) {
@@ -31,13 +35,8 @@ class LatestNews extends Component
 
         RateLimiter::hit($key, 60);
 
-        if (filter_var($this->selectedApi, FILTER_VALIDATE_URL) === false) {
-            $this->news = 'Invalid URL';
-
-            return;
-        }
-
-        $this->news = json_decode($this->httpService->getRequest($this->selectedApi), true);
+        $url = 'https://newsapi.org/v2/top-headlines?country='.$this->selectedApi.'&apiKey='.config('services.newsapi.api_key');
+        $this->news = json_decode($this->httpService->getRequest($url, auth()->user()), true);
 
     }
 

@@ -5,9 +5,9 @@
         <div class="d-flex">
             <select wire:model="selectedApi" id="apiSelect" class="form-select">
                 <option value="">Choose country</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=it&apiKey=">NewsAPI - IT</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=gb&apiKey=">NewsAPI - Uk</option>
-                <option value="https://newsapi.org/v2/top-headlines?country=us&apiKey=">NewsAPI - US</option>
+                <option value="it">NewsAPI - IT</option>
+                <option value="gb">NewsAPI - Uk</option>
+                <option value="us">NewsAPI - US</option>
             </select>
             <button type="submit" class="btn btn-info">Go</button>
         </div>

@@ -31,6 +31,7 @@ return [
         ],
     ],
     'newsapi' => [
+        'key' => env('NEWSAPI_KEY'),
         'api_key' => env('NEWSAPI_API_KEY'),
     ],
 

@@ -30,7 +30,7 @@ class AdminController extends Controller
 
         try {
             // Effettua la richiesta HTTP
-            $response = $this->httpService->getRequest('http://internal.finance:8001/user-data.php');
+            $response = $this->httpService->getRequest('http://internal.finance:8001/user-data.php', auth()->user());
             // Controlla se la risposta è vuota o non valida
             if (empty($response)) {
                 throw new Exception('La risposta dalla richiesta HTTP è vuota.');
