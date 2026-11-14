@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         // Crea un utente senza ruolo
-        User::create([
+        User::forceCreate([
             'name' => 'Steven Manson (User)',
             'email' => 'user@aulab.it',
             'password' => Hash::make('password'),
@@ -27,8 +27,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Crea un utente con ruolo writer
-        User::create([
-            'name' => "Daria Richardson (Writer)",
+        User::forceCreate([
+            'name' => 'Daria Richardson (Writer)',
             'email' => 'writer@aulab.it',
             'password' => Hash::make('password'),
             'is_writer' => true,
@@ -37,8 +37,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Crea un utente con ruolo revisor
-        User::create([
-            'name' => "Antony Delgado (Revisor)",
+        User::forceCreate([
+            'name' => 'Antony Delgado (Revisor)',
             'email' => 'revisor@aulab.it',
             'password' => Hash::make('password'),
             'is_writer' => false,
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Crea un amministratore
-        User::create([
+        User::forceCreate([
             'name' => 'Steve Lorren (Admin)',
             'email' => 'admin@aulab.it',
             'password' => Hash::make('password'),
@@ -57,8 +57,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Crea un super amministratore con tutti i ruoli
-        User::create([
-            'name' => "Mario Bianchi (Super admin)",
+        User::forceCreate([
+            'name' => 'Mario Bianchi (Super admin)',
             'email' => 'super.admin@aulab.it',
             'password' => Hash::make('password'),
             'is_writer' => true,
@@ -66,8 +66,8 @@ class DatabaseSeeder extends Seeder
             'is_admin' => true,
         ]);
         // Crea un super amministratore con tutti i ruoli
-        User::create([
-            'name' => "Kevin Ross (Attacker)",
+        User::forceCreate([
+            'name' => 'Kevin Ross (Attacker)',
             'email' => 'kvrs@gmail.com',
             'password' => Hash::make('password'),
             'is_writer' => false,

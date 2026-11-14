@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\RevisorController;
 use App\Http\Controllers\WriterController;
@@ -27,6 +28,14 @@ Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])
 Route::get('/articles/search', [ArticleController::class, 'articleSearch'])
     ->middleware('throttle:article-search')
     ->name('articles.search');
+
+// Profile routes
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->middleware('throttle:profile-update')
+        ->name('profile.update');
+});
 
 // Writer routes
 Route::middleware('writer')->group(function () {
