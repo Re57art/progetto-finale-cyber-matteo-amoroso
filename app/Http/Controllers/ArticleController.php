@@ -46,6 +46,8 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function store(Request $request)
     {
+        $request->merge(['body' => clean($request->body)]);
+
         $request->validate([
             'title' => 'required|unique:articles|min:5',
             'subtitle' => 'required|min:5',
@@ -108,6 +110,8 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function update(Request $request, Article $article)
     {
+        $request->merge(['body' => clean($request->body)]);
+
         $request->validate([
             'title' => 'required|min:5|unique:articles,title,'.$article->id,
             'subtitle' => 'required|min:5',
