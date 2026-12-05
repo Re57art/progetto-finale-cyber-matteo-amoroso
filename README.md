@@ -63,7 +63,7 @@ Laravel 12, Livewire 3, Fortify, Scout + TNTSearch, TinyMCE, HTMLPurifier · Bur
 Requirements: PHP 8.4+, Composer, Node.js, MySQL.
 
 ```bash
-git clone https://github.com/Re57art/progetto-finale-cyber-matteo-amoroso.git cyberblog
+git clone https://github.com/Re57art/cyberblog-security-lab cyberblog
 cd cyberblog
 
 composer install
